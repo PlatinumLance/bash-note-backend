@@ -1,12 +1,7 @@
 import {prisma} from "../../database/prisma";
+import {CreateUserRepositoryInput} from "./user.schema";
 
-interface CreateUserInput {
-	name?: string,
-	email: string,
-	passwordHash: string
-}
-
-async function createUser(user: CreateUserInput) {
+async function createUser(user: CreateUserRepositoryInput) {
 	const createdUser = await prisma.user.create({
 		data: {
 			name: user.name,
@@ -23,3 +18,5 @@ async function createUser(user: CreateUserInput) {
 
 	return createdUser;
 }
+
+export {createUser};
