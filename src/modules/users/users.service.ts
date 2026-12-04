@@ -3,7 +3,7 @@ import type {CreateUserServiceInput, CreateUserRepositoryInput} from "./user.sch
 import {hashPassword} from "./user.utils";
 
 async function signUp(user: CreateUserServiceInput) {
-	const hashedPassword = await hashPassword(user.password);
+	const hashedPassword = await hashPassword(String(user.password));
 	const repositoryInput: CreateUserRepositoryInput = {
 		name: user.name,
 		email: user.email,

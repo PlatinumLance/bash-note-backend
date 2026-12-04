@@ -1,22 +1,24 @@
 import {prisma} from "../../database/prisma";
 import {CreateUserRepositoryInput} from "./user.schema";
+import {AppError} from "../../middlewares/error.middleware";
+import {Prisma} from "../../../generated/prisma/client";
 
 async function createUser(user: CreateUserRepositoryInput) {
-	const createdUser = await prisma.user.create({
-		data: {
-			name: user.name,
-			email: user.email,
-			passwordHash: user.passwordHash
-		},
-		select: {
-			userId: true,
-			name: true,
-			email: true,
-			createdAt: true
+	try {
+		return await prisma.user.create({
+			data: {
+				name: user.name,
+				email: user.email,
+				passwordHash: user.passwordHash
+			},
+			select: {userId: true, name: true, email: true, createdAt: true}
+		});
+	} catch (e) {
+		if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+			throw new AppError("Email already in use", 409);
 		}
-	});
-
-	return createdUser;
+		throw e;
+	}
 }
 
 export {createUser};
