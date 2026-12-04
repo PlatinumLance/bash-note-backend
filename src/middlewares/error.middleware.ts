@@ -5,7 +5,6 @@ class AppError extends Error {
 
 	constructor(message: string, statusCode: number) {
 		super(message);
-		this.name = "AppError";
 		this.statusCode = statusCode;
 	}
 }
@@ -30,3 +29,5 @@ function handleErrors(err: Error, req: Request, res: Response, next: NextFunctio
 		}
 	);
 }
+
+export {AppError, handleErrors};
