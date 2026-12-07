@@ -1,13 +1,13 @@
-type CreateUserRepositoryInput = {
-	name?: string,
-	email: string,
-	passwordHash: string
-}
+import {z} from "zod";
 
-type CreateUserServiceInput = {
-	name?: string,
-	email: string,
-	password: string
-}
-
-export {CreateUserRepositoryInput, CreateUserServiceInput}
+export const CreateUserSchema = z.object({
+    email: z.string().trim().email("Email is not valid"),
+    name: z.coerce.string().trim().optional(),
+    password: z.coerce.string("Pass")
+        .min(8, "Password must have at least 8 characters")
+        .max(64, "Password must not exceed 64 characters")
+        .regex(/[A-Z]/, "Password must include an uppercase letter")
+        .regex(/[a-z]/, "Password must include a lowercase letter")
+        .regex(/[0-9]/, "Password must include a number")
+        .regex(/[!@#$%^&*(),.?":{}|<>]/, "Password must include a special character")
+});

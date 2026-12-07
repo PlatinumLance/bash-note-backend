@@ -4,39 +4,39 @@
 // Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/prisma"
+    provider = "prisma-client"
+    output   = "../generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+    provider = "postgresql"
 }
 
 enum NoteFormat {
-  MARKDOWN
-  RICH_TEXT
+    MARKDOWN
+    RICH_TEXT
 }
 
 model User {
-  userId       String   @id @default(uuid(7)) @db.Uuid
-  email        String   @unique
-  name         String?
-  passwordHash String
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
-  notes        Note[]
+    userId       String   @id @default(uuid(7)) @db.Uuid
+    email        String   @unique
+    name         String?
+    passwordHash String
+    createdAt    DateTime @default(now())
+    updatedAt    DateTime @updatedAt
+    notes        Note[]
 }
 
 model Note {
-  noteId      String     @id @default(uuid(7)) @db.Uuid
-  userId      String     @db.Uuid
-  format      NoteFormat @default(MARKDOWN)
-  title       String
-  content     String // Stores raw Markdown (and plain-text fallback for search)
-  richContent Json? // Maps to Postgres JSONB for Tiptap/Lexical/Plate later
-  user        User       @relation(fields: [userId], references: [userId], onDelete: Cascade)
-  createdAt   DateTime   @default(now())
-  updatedAt   DateTime   @updatedAt
+    noteId      String     @id @default(uuid(7)) @db.Uuid
+    userId      String     @db.Uuid
+    format      NoteFormat @default(MARKDOWN)
+    title       String
+    content     String // Stores raw Markdown (and plain-text fallback for search)
+    richContent Json? // Maps to Postgres JSONB for Tiptap/Lexical/Plate later
+    user        User       @relation(fields: [userId], references: [userId], onDelete: Cascade)
+    createdAt   DateTime   @default(now())
+    updatedAt   DateTime   @updatedAt
 
-  @@index([userId, updatedAt(sort: Desc)])
+    @@index([userId, updatedAt(sort: Desc)])
 }

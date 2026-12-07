@@ -1,5 +1,5 @@
 import {createUser} from "./users.repository";
-import type {CreateUserServiceInput, CreateUserRepositoryInput} from "./user.schema";
+import type {CreateUserServiceInput, CreateUserRepositoryInput} from "./user.types"
 import {hashPassword} from "./user.utils";
 
 async function signUp(user: CreateUserServiceInput) {

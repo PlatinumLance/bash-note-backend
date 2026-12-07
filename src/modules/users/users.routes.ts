@@ -1,6 +1,8 @@
 import {Router} from "express";
 import {signUp} from "./users.controller"
-const router = Router();
-router.post("/sign-up", signUp);
+import {validateInputs} from "../../middlewares/validation.middleware";
+import {CreateUserSchema} from "./user.schema";
 
+const router = Router();
+router.post("/sign-up", validateInputs(CreateUserSchema),signUp);
 export default router;

@@ -1,38 +1,40 @@
 import type {Request, Response, NextFunction} from "express";
 
+export type ErrorMessage = {
+    field: string,
+    message: string
+}
+
 class AppError extends Error {
-	statusCode: number;
-	name: string
-	constructor(message: string, statusCode: number, name?: string) {
-		super(message);
-		this.statusCode = statusCode;
-		this.name = "AppError"
-	}
+    constructor(message: string, public statusCode: number, public errors?: ErrorMessage[]) {
+        super(message);
+    }
 }
 
 function handleErrors(err: Error, req: Request, res: Response, next: NextFunction) {
-	if (res.headersSent) {
-		return next(err);
-	}
+    if (res.headersSent) {
+        return next(err);
+    }
 
-	if (err instanceof AppError) {
-		console.error((err.stack));
+    if (err instanceof AppError) {
+        console.error((err.stack));
 
-		return res.status(err.statusCode).json({
-			"success": false,
-			"type": err.name,
-			"message": err.message
-		});
-	}
+        return res.status(err.statusCode).json({
+            "success": false,
+            "type": "AppError",
+            "message": err.message,
+            "errors": err.errors
+        });
+    }
 
-	console.error((err.stack));
-	return res.status(500).json(
-		{
-			"success": false,
-			"type": "InternalServerError",
-			"message": "Internal Server Error"
-		}
-	);
+    console.error((err.stack));
+    return res.status(500).json(
+        {
+            "success": false,
+            "type": "InternalServerError",
+            "message": "Internal Server Error"
+        }
+    );
 }
 
 export {AppError, handleErrors};
