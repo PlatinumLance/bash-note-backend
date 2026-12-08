@@ -12,6 +12,11 @@ datasource db {
     provider = "postgresql"
 }
 
+enum NoteFormat {
+    MARKDOWN
+    RICH_TEXT
+}
+
 model User {
     userId       String   @id @default(uuid(7)) @db.Uuid
     email        String   @unique
@@ -23,12 +28,15 @@ model User {
 }
 
 model Note {
-    noteId    String   @id @default(uuid(7)) @db.Uuid
-    userId    String   @db.Uuid
-    type      String
-    title     String
-    content   String
-    user      User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
+    noteId      String     @id @default(uuid(7)) @db.Uuid
+    userId      String     @db.Uuid
+    format      NoteFormat @default(MARKDOWN)
+    title       String
+    content     String // Stores raw Markdown (and plain-text fallback for search)
+    richContent Json? // Maps to Postgres JSONB for Tiptap/Lexical/Plate later
+    user        User       @relation(fields: [userId], references: [userId], onDelete: Cascade)
+    createdAt   DateTime   @default(now())
+    updatedAt   DateTime   @updatedAt
+
+    @@index([userId, updatedAt(sort: Desc)])
 }
