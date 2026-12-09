@@ -43,14 +43,14 @@ model Note {
 }
 
 model Session {
-  sid       String   @id
-  sess      Json     @db.JsonB
-  expire    DateTime @db.Timestamptz(6)
-  userId    String   @db.Uuid
-  ipAddress String?
-  device    String?
-  user      User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
+  sid              String   @id
+  sess             Json     @db.JsonB
+  expire           DateTime @db.Timestamptz(6)
+  last_activity_at DateTime @db.Timestamptz(6)
+  userId           String   @db.Uuid
+  ipAddress        String?
+  device           String?
+  user             User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
 
-  @@index([expire], map: "IDX_session_expire")
-  @@index([userId])
+  @@index([expire, userId], map: "IDX_session_expire")
 }
