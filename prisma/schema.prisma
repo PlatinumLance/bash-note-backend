@@ -52,5 +52,6 @@ model Session {
   device           String?
   user             User     @relation(fields: [userId], references: [userId], onDelete: Cascade)
 
-  @@index([expire, userId], map: "IDX_session_expire")
+  @@index([expire], map: "IDX_session_expire")
+  @@index([userId, last_activity_at])
 }
