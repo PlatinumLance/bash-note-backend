@@ -19,7 +19,8 @@ enum NoteFormat {
 
 model User {
   userId       String    @id @default(uuid(7)) @db.Uuid
-  email        String    @unique
+  email        String?   @unique
+  username     String?   @unique
   name         String?
   passwordHash String
   createdAt    DateTime  @default(now())

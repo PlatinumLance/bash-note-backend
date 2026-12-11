@@ -11,8 +11,10 @@ const app: Express = express();
 
 const pgSession = connectPgSimple(session);
 const pgPool = new pg.Pool({
-	connectionString: process.env.DATABASE_URL
+	connectionString: process.env.DATABASE_URL,
 });
+
+const cookieMaxAge = 14 * 24 * 60 * 60 * 1000;
 
 app.use(express.json());
 app.use(cookieParser());
@@ -27,7 +29,7 @@ app.use(session({
 		httpOnly: true,
 		secure: process.env.NODE_ENV == "production",
 		sameSite: "lax",
-		maxAge: 14 * 24 * 60 * 60 * 1000
+		maxAge: cookieMaxAge
 	}
 }));
 
