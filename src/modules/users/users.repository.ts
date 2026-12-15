@@ -13,10 +13,11 @@ async function createUser(user: CreateUserRepositoryInput) {
 				username: user.username ?? null,
 				passwordHash: user.passwordHash
 			},
-			select: {userId: true, name: true, email: true, createdAt: true}
+			select: {userId: true, username: true, name: true, email: true, createdAt: true}
 		});
 	} catch (e) {
 		if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {
+			console.log("Create user error", e.meta);
 			const target = (e.meta?.target as string[]) || [];
 			const field = target.includes("username") ? "Username" : "Email";
 			throw new AppError(`${field} already in use`, 409);
@@ -29,8 +30,8 @@ async function checkUserSignIn(user: UserSignIn) {
 	const existingUser = await prisma.user.findFirst({
 		where: {
 			OR: [
-				{email: user.email},
-				{username: user.username}
+				{email: user.identifier},
+				{username: user.identifier}
 			]
 		},
 	});
@@ -48,4 +49,4 @@ async function checkUserSignIn(user: UserSignIn) {
 	return userWithoutPassword;
 }
 
-export {createUser};
+export {createUser, checkUserSignIn};

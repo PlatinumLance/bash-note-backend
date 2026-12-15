@@ -11,30 +11,30 @@ const app: Express = express();
 
 const pgSession = connectPgSimple(session);
 const pgPool = new pg.Pool({
-	connectionString: process.env.DATABASE_URL,
+    connectionString: process.env.DATABASE_URL,
 });
 
-const cookieMaxAge = 14 * 24 * 60 * 60 * 1000;
-
 app.use(express.json());
+
 app.use(cookieParser());
 app.use(session({
-	secret: process.env.COOKIE_SECRET!,
-	store: new pgSession({
-		pool: pgPool,
-		tableName: "Session"
-	}),
-	resave: false,
-	cookie: {
-		httpOnly: true,
-		secure: process.env.NODE_ENV == "production",
-		sameSite: "lax",
-		maxAge: cookieMaxAge
-	}
+    secret: process.env.COOKIE_SECRET!,
+    store: new pgSession({
+        pool: pgPool,
+        tableName: "Session"
+    }),
+    resave: false,
+    cookie: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV == "production",
+        sameSite: "lax",
+        maxAge: 14 * 24 * 60 * 60 * 1000
+    },
+    saveUninitialized: false
 }));
 
-app.get("/", (req: Request, res: Response) => {
-	res.send("Hello World!");
+app.get('/', (req: Request, res: Response) => {
+    res.send('Hello World!');
 });
 
 app.use("/users", usersRoutes);

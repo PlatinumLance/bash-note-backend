@@ -1,5 +1,5 @@
-import {createUser} from "./users.repository";
-import type {CreateUserRepositoryInput, CreateUserServiceInput} from "./user.types";
+import {checkUserSignIn, createUser} from "./users.repository";
+import {CreateUserRepositoryInput, CreateUserServiceInput, UserSignIn} from "./user.types";
 import {hashPassword} from "./user.utils";
 
 async function signUp(user: CreateUserServiceInput) {
@@ -14,4 +14,8 @@ async function signUp(user: CreateUserServiceInput) {
 	return await createUser(repositoryInput);
 }
 
-export {signUp};
+async function signIn(user: UserSignIn) {
+	return await checkUserSignIn(user);
+}
+
+export {signUp, signIn};
