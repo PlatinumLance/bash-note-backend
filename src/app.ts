@@ -3,14 +3,38 @@ import express, {type Express, type Request, type Response} from "express";
 import cookieParser from "cookie-parser";
 import {handleErrors} from "./middlewares/error.middleware";
 import usersRoutes from "./modules/users/users.routes";
+import session from "express-session";
+import pg from "pg";
+import connectPgSimple from "connect-pg-simple";
 
 const app: Express = express();
 
-app.use(express.json());
-app.use(cookieParser());
+const pgSession = connectPgSimple(session);
+const pgPool = new pg.Pool({
+    connectionString: process.env.DATABASE_URL,
+});
 
-app.get("/", (req: Request, res: Response) => {
-	res.send("Hello World!");
+app.use(express.json());
+
+app.use(cookieParser());
+app.use(session({
+    secret: process.env.COOKIE_SECRET!,
+    store: new pgSession({
+        pool: pgPool,
+        tableName: "Session"
+    }),
+    resave: false,
+    cookie: {
+        httpOnly: true,
+        secure: process.env.NODE_ENV == "production",
+        sameSite: "lax",
+        maxAge: 14 * 24 * 60 * 60 * 1000
+    },
+    saveUninitialized: false
+}));
+
+app.get('/', (req: Request, res: Response) => {
+    res.send('Hello World!');
 });
 
 app.use("/users", usersRoutes);

@@ -1,16 +1,21 @@
-import {createUser} from "./users.repository";
-import type {CreateUserServiceInput, CreateUserRepositoryInput} from "./user.types"
+import {checkUserSignIn, createUser} from "./users.repository";
+import {CreateUserRepositoryInput, CreateUserServiceInput, UserSignIn} from "./user.types";
 import {hashPassword} from "./user.utils";
 
 async function signUp(user: CreateUserServiceInput) {
 	const hashedPassword = await hashPassword(String(user.password));
+
 	const repositoryInput: CreateUserRepositoryInput = {
-		name: user.name,
-		email: user.email,
+		name: user.name || null,
+		email: user.email || null,
+		username: user.username || null,
 		passwordHash: hashedPassword
-	}
-	const createdUser = await createUser(repositoryInput);
-	return createdUser;
+	};
+	return await createUser(repositoryInput);
 }
 
-export {signUp};
+async function signIn(user: UserSignIn) {
+	return await checkUserSignIn(user);
+}
+
+export {signUp, signIn};
