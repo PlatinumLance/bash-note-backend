@@ -2,7 +2,6 @@ import {prisma} from "../../database/prisma";
 import {CreateUserRepositoryInput, UserSignIn} from "./user.types";
 import {AppError} from "../../middlewares/error.middleware";
 import {Prisma} from "../../../generated/prisma/client";
-import {verifyPassword} from "./user.utils";
 
 async function createUser(user: CreateUserRepositoryInput) {
 	try {
@@ -26,8 +25,8 @@ async function createUser(user: CreateUserRepositoryInput) {
 	}
 }
 
-async function checkUserSignIn(user: UserSignIn) {
-	const existingUser = await prisma.user.findFirst({
+function findUserByIdentifier(user: UserSignIn) {
+	return prisma.user.findFirst({
 		where: {
 			OR: [
 				{email: user.identifier},
@@ -35,18 +34,6 @@ async function checkUserSignIn(user: UserSignIn) {
 			]
 		},
 	});
-
-	if (!existingUser) {
-		throw new AppError("Invalid email, username or password. Please try again", 401);
-	}
-
-	if (!await verifyPassword(user.password, existingUser.passwordHash)) {
-		throw new AppError("Invalid email, username or password. Please try again", 401);
-	}
-
-	const {passwordHash, ...userWithoutPassword} = existingUser;
-
-	return userWithoutPassword;
 }
 
-export {createUser, checkUserSignIn};
+export {createUser, findUserByIdentifier};
