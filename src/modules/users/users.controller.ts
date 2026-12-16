@@ -1,52 +1,61 @@
 import {signUp as signUpService, signIn as signInService} from "./users.service";
-import {type Request, type Response} from "express";
+import {type Request, type Response, NextFunction} from "express";
 import session from "express-session";
+import {AppError} from "../../middlewares/error.middleware";
 
 async function signUp(req: Request, res: Response) {
-    const user = await signUpService(req.body);
+	const user = await signUpService(req.body);
 
-    if (user) {
-        return res.status(201).json({
-            "message": "User created successfully!",
-            "data": user
-        });
-    }
+	return res.status(201).json({
+		"message": "User created successfully!",
+		"data": user
+	});
+
 }
 
 declare module "express-session" {
-    export interface SessionData {
-        user: {
-            userId: string
-        };
-    }
+	export interface SessionData {
+		user: {
+			userId: string
+		};
+	}
 }
 
-async function signIn(req: Request, res: Response) {
-    const user = await signInService(req.body);
+async function signIn(req: Request, res: Response, next: NextFunction) {
+	const user = await signInService(req.body);
 
-    req.session.regenerate(err => {
-        if (err) {
-            return res.status(500).json({
-                message: "Failed to regenerate session"
-            });
-        }
+	req.session.regenerate(err => {
+		if (err) {
+			return next(new AppError("Failed to regenerate session", 500));
+		}
 
-        req.session.user = {
-            userId: user.userId
-        };
+		req.session.user = {
+			userId: user.userId
+		};
 
-        req.session.save(err => {
-            if (err) {
-                return res.status(500).json({
-                    message: "Failed to save session"
-                });
-            }
-            return res.status(200).json({
-                message: "Sign-in successfully!",
-                data: user
-            });
-        })
-    });
+		req.session.save(err => {
+			if (err) {
+				return next(new AppError("Failed to save session", 500));
+			}
+			return res.status(200).json({
+				message: "Sign-in successfully!",
+				data: user
+			});
+		});
+	});
 }
 
-export {signUp, signIn};
+async function signOut(req: Request, res: Response, next: NextFunction) {
+	req.session.destroy(err => {
+		if (err) {
+			return next(new AppError("Failed to destroy session", 500));
+		}
+
+		res.clearCookie("connect.sid", {path: "/"});
+		return res.status(200).json({
+			message: "Sign-out successfully"
+		});
+	});
+}
+
+export {signUp, signIn, signOut};
