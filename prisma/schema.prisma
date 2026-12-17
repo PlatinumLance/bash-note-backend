@@ -18,15 +18,16 @@ enum NoteFormat {
 }
 
 model User {
-    userId       String    @id @default(uuid(7)) @db.Uuid
-    email        String?   @unique
-    username     String?   @unique
-    name         String?
-    passwordHash String
-    createdAt    DateTime  @default(now())
-    updatedAt    DateTime  @updatedAt
-    notes        Note[]
-    sessions     Session[]
+    userId          String    @id @default(uuid(7)) @db.Uuid
+    email           String?   @unique @db.VarChar(254)
+    username        String?   @unique @db.VarChar(50)
+    usernameDisplay String?   @db.VarChar(50)
+    name            String?   @db.VarChar(50)
+    passwordHash    String    @db.VarChar(64)
+    createdAt       DateTime  @default(now())
+    updatedAt       DateTime  @updatedAt
+    notes           Note[]
+    sessions        Session[]
 }
 
 model Note {
