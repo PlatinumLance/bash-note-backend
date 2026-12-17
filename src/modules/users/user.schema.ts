@@ -33,13 +33,6 @@ const requireEmailOrUsername = (
 
 export const CreateUserSchema = BaseUserSchema.superRefine(requireEmailOrUsername);
 
-// export const SignInSchema = BaseUserSchema.pick({
-// 	email: true,
-// 	username: true,
-// }).extend({
-// 	password: z.string()
-// }).superRefine(requireEmailOrUsername)
-
 export const SignInSchema = z.object({
     identifier: z.string("Please provide at least an email or a username").trim().min(1),
     password: z.string("Please provide a password").min(1)

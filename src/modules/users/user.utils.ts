@@ -9,12 +9,12 @@ async function verifyPassword(password: string, hashedPassword: string) {
     return await bcrypt.compare(password, hashedPassword);
 }
 
-declare module "express-session" {
-    export interface SessionData {
-        user: {
-            userId: string
-        };
-    }
+function normaliseIdentifier(input: string) {
+    return input.normalize("NFKC").toLowerCase();
 }
 
-export {hashPassword, verifyPassword};
+function normaliseUsernameDisplay(username: string) {
+    return username.normalize("NFC").toLowerCase();
+}
+
+export {hashPassword, verifyPassword, normaliseIdentifier, normaliseUsernameDisplay};

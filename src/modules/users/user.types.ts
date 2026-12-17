@@ -17,7 +17,5 @@ export type UserWithoutPassword = {
     username: string | null
     name: string | null
     userId: string
-    createdAt: Date
-    updatedAt: Date
 }
 
