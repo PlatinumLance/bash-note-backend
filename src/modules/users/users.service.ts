@@ -13,13 +13,13 @@ async function signUp(user: CreateUserServiceInput) {
 		passwordHash: hashedPassword
 	};
 
-	const createdUser = createUser(repositoryInput);
+	const createdUser = await createUser(repositoryInput);
 
 	if (!createdUser) {
 		throw new AppError("Failed to create user", 500);
 	}
 
-	return await createUser(repositoryInput);
+	return createdUser;
 }
 
 async function signIn(user: UserSignIn) {
