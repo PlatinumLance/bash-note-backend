@@ -1,6 +1,5 @@
 import {signUp as signUpService, signIn as signInService} from "./users.service";
 import {type Request, type Response, NextFunction} from "express";
-import session from "express-session";
 import {AppError} from "../../middlewares/error.middleware";
 
 async function signUp(req: Request, res: Response) {
