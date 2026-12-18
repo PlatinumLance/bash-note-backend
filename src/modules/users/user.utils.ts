@@ -14,7 +14,7 @@ function normaliseIdentifier(input: string) {
 }
 
 function normaliseUsernameDisplay(username: string) {
-    return username.normalize("NFC").toLowerCase();
+    return username.normalize("NFC");
 }
 
 export {hashPassword, verifyPassword, normaliseIdentifier, normaliseUsernameDisplay};

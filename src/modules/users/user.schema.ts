@@ -1,9 +1,9 @@
 import {RefinementCtx, z} from "zod";
 
 export const BaseUserSchema = z.object({
-    email: z.string().trim().email("Email is invalid").optional(),
-    username: z.string().trim().optional(),
-    name: z.coerce.string().trim().optional(),
+    email: z.string().trim().email("Email is invalid").max(254, "Email must not exceed 254 characters").optional(),
+    username: z.string().trim().max(50, "Username must not exceed 50 characters").optional(),
+    name: z.coerce.string().trim().max(50, "Name must not exceed 50 characters").optional(),
     password: z.coerce.string("Pass")
         .min(8, "Password must have at least 8 characters")
         .max(64, "Password must not exceed 64 characters")
