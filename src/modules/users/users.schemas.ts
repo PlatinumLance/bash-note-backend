@@ -3,6 +3,7 @@ import {RefinementCtx, z} from "zod";
 export const BaseUserSchema = z.object({
 	email: z.string().trim().email("Email is invalid").max(254, "Email must not exceed 254 characters").optional(),
 	username: z.string().trim().max(50, "Username must not exceed 50 characters").optional(),
+	usernameDisplay: z.string().trim().max(50, "Username must not exceed 50 characters").optional(),
 	name: z.coerce.string().trim().max(50, "Name must not exceed 50 characters").optional(),
 	password: z.coerce.string("Pass")
 		.min(8, "Password must have at least 8 characters")
@@ -13,12 +14,12 @@ export const BaseUserSchema = z.object({
 		.regex(/[!@#$%^&*(),.?":{}|<>]/, "Password must include a special character")
 		.refine((val) => {
 				const byteLength = new TextEncoder().encode(val).length;
-				return byteLength > 72;
+				console.log("Byte Length", byteLength);
+				return byteLength <= 72;
 			},
-            {
-                message: "Password must not exceed 72 bytes of characters",
-                path: ["password"]
-            }
+			{
+				error: "Password must not exceed 72 bytes of characters",
+			}
 		)
 });
 

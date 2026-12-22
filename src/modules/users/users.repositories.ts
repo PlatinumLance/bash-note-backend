@@ -1,8 +1,8 @@
 import {prisma} from "../../database/prisma";
-import {CreateUserRepositoryInput, UserSignIn} from "./user.types";
+import {CreateUserRepositoryInput, UserSignIn} from "./users.types";
 import {AppError} from "../../middlewares/error.middleware";
 import {Prisma} from "../../../generated/prisma/client";
-import {normaliseUsernameDisplay, normaliseIdentifier} from "./user.utils";
+import {normaliseUsernameDisplay, normaliseIdentifier} from "./users.utils";
 
 async function createUser(user: CreateUserRepositoryInput) {
     try {
