@@ -2,7 +2,7 @@ import "./config/env";
 import express, {type Express, type Request, type Response} from "express";
 import cookieParser from "cookie-parser";
 import {handleErrors} from "./middlewares/error.middleware";
-import usersRoutes from "./modules/users/users.routes";
+import authRoutes from "./modules/auth/auth.routes";
 import session from "express-session";
 import pg from "pg";
 import connectPgSimple from "connect-pg-simple";
@@ -37,7 +37,7 @@ app.get('/', (req: Request, res: Response) => {
     res.send('Hello World!');
 });
 
-app.use("/users", usersRoutes);
+app.use("/auth", authRoutes);
 
 app.use(handleErrors);
 
