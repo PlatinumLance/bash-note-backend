@@ -1,7 +1,6 @@
 import {signUp as signUpService, signIn as signInService} from "./auth.services";
-import {type Request, type Response, NextFunction} from "express";
-import {AppError} from "../../middlewares/error.middleware";
-import {generateSession} from "./auth.sessions";
+import {type Request, type Response} from "express";
+import {generateSession, destroySession} from "./auth.sessions";
 
 async function signUp(req: Request, res: Response) {
 	const user = await signUpService(req.body);
@@ -25,16 +24,10 @@ async function signIn(req: Request, res: Response) {
 	});
 }
 
-async function signOut(req: Request, res: Response, next: NextFunction) {
-	req.session.destroy(err => {
-		if (err) {
-			return next(new AppError("Failed to destroy session", 500));
-		}
-
-		res.clearCookie("connect.sid", {path: "/"});
-		return res.status(200).json({
-			message: "Sign-out successfully"
-		});
+async function signOut(req: Request, res: Response) {
+	await destroySession(req, res);
+	return res.status(200).json({
+		message: "Sign-out successfully"
 	});
 }
 
