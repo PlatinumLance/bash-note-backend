@@ -1,2 +1,1 @@
-[permissions.bash-note-backend]
-default_permissions=":read_only"
+default_permissions=":read-only"

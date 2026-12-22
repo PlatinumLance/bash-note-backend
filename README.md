@@ -1,4 +1,4 @@
-# Project Name - Bash Note
+# Project Name - Bash Note Backend
 A backend system for a note-taking web application.
 
 # Tech Stack

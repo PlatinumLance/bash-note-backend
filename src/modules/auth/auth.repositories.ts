@@ -1,20 +1,20 @@
 import {prisma} from "../../database/prisma";
-import {CreateUserRepositoryInput, UserSignIn} from "./user.types";
+import {CreateUserRepositoryInput, UserSignIn} from "./auth.types";
 import {AppError} from "../../middlewares/error.middleware";
 import {Prisma} from "../../../generated/prisma/client";
-import {normaliseUsernameDisplay, normaliseIdentifier} from "./user.utils";
+import {normaliseUsernameDisplay, normaliseIdentifier} from "./auth.utils";
 
 async function createUser(user: CreateUserRepositoryInput) {
     try {
         return await prisma.user.create({
             data: {
                 name: user.name ?? null,
-                email: normaliseIdentifier(user.email!) ?? null,
-                username: normaliseIdentifier(user.username!) ?? null,
-                usernameDisplay: normaliseUsernameDisplay(user.username!) ?? null,
+                email: normaliseIdentifier(user.email),
+                username: normaliseIdentifier(user.username),
+                usernameDisplay: normaliseUsernameDisplay(user.username),
                 passwordHash: user.passwordHash
             },
-            select: {userId: true, username: true, name: true, email: true, createdAt: true}
+            select: {userId: true, username: true, usernameDisplay: true, name: true, email: true, createdAt: true}
         });
     } catch (e) {
         if (e instanceof Prisma.PrismaClientKnownRequestError && e.code === "P2002") {

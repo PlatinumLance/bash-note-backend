@@ -1,4 +1,4 @@
-import {signUp as signUpService, signIn as signInService} from "./users.service";
+import {signUp as signUpService, signIn as signInService} from "./users.services";
 import {type Request, type Response, NextFunction} from "express";
 import {AppError} from "../../middlewares/error.middleware";
 
@@ -9,7 +9,6 @@ async function signUp(req: Request, res: Response) {
 		"message": "User created successfully!",
 		"data": user
 	});
-
 }
 
 declare module "express-session" {

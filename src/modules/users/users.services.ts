@@ -1,6 +1,6 @@
-import {createUser, findUserByIdentifier} from "./users.repository";
-import {CreateUserRepositoryInput, CreateUserServiceInput, UserSignIn} from "./user.types";
-import {hashPassword, verifyPassword} from "./user.utils";
+import {createUser, findUserByIdentifier} from "./users.repositories";
+import {CreateUserRepositoryInput, CreateUserServiceInput, UserSignIn} from "./users.types";
+import {hashPassword, verifyPassword} from "./users.utils";
 import {AppError} from "../../middlewares/error.middleware";
 
 async function signUp(user: CreateUserServiceInput) {
@@ -10,6 +10,7 @@ async function signUp(user: CreateUserServiceInput) {
 		name: user.name || null,
 		email: user.email || null,
 		username: user.username || null,
+		usernameDisplay: user.usernameDisplay || null,
 		passwordHash: hashedPassword
 	};
 
@@ -39,6 +40,7 @@ async function signIn(user: UserSignIn) {
 		userId: existingUser.userId,
 		email: existingUser.email,
 		username: existingUser.username,
+		usernameDisplay: existingUser.usernameDisplay,
 		name: existingUser.name
 	};
 }
