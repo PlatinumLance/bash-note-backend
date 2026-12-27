@@ -35,7 +35,7 @@ model Note {
     userId      String     @db.Uuid
     format      NoteFormat @default(MARKDOWN)
     title       String
-    content     String // Stores raw Markdown (and plain-text fallback for search)
+    content     String? // Stores raw Markdown (and plain-text fallback for search)
     richContent Json? // Maps to Postgres JSONB for Tiptap/Lexical/Plate later
     user        User       @relation(fields: [userId], references: [userId], onDelete: Cascade)
     createdAt   DateTime   @default(now())
