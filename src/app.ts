@@ -3,6 +3,7 @@ import express, {type Express, type Request, type Response} from "express";
 import cookieParser from "cookie-parser";
 import {handleErrors} from "./middlewares/error.middleware";
 import authRoutes from "./modules/auth/auth.routes";
+import notesRoutes from "./modules/notes/notes.routes";
 import session from "express-session";
 import pg from "pg";
 import connectPgSimple from "connect-pg-simple";
@@ -38,6 +39,7 @@ app.get('/', (req: Request, res: Response) => {
 });
 
 app.use("/auth", authRoutes);
+app.use("/notes", notesRoutes);
 
 app.use(handleErrors);
 
