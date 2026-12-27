@@ -1,4 +1,4 @@
-import {createNote as createNoteRepository} from "./notes.repositories";
+import {createNote as createNoteRepository, getNoteByNoteId as getNoteByNoteIdRepository} from "./notes.repositories";
 import {NoteInput} from "./notes.types";
 import {AppError} from "../../middlewares/error.middleware";
 
@@ -10,4 +10,14 @@ export async function createNote(userId: string, note: NoteInput) {
     }
 
     return createdNote;
+}
+
+export async function getNoteByNoteId(userId: string, noteId: string) {
+    const note = await getNoteByNoteIdRepository(userId, noteId);
+
+    if (!note) {
+        throw new AppError("Note not found", 404);
+    }
+
+    return note;
 }
