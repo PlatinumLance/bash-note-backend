@@ -13,3 +13,12 @@ export async function createNote(userId: string, note: NoteInput) {
         }
     });
 }
+
+export async function getNoteByNoteId(userId: string, noteId: string) {
+    return prisma.note.findFirst({
+        where: {
+            userId: userId,
+            noteId: noteId
+        }
+    });
+}
