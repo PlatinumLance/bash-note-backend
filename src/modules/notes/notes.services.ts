@@ -5,6 +5,7 @@ import {
 } from "./notes.repositories";
 import {CreateNoteInput, UpdateNoteInput} from "./notes.types";
 import {AppError} from "../../middlewares/error.middleware";
+import {Prisma} from "../../../generated/prisma/client";
 
 export async function createNote(userId: string, note: CreateNoteInput) {
     const createdNote = await createNoteRepository(userId, note);
@@ -27,11 +28,14 @@ export async function getUserNoteById(userId: string, noteId: string) {
 }
 
 export async function updateNote(userId: string, noteId: string, noteData: UpdateNoteInput) {
-    const updateNote = await patchNoteByNoteId(userId, noteId, noteData);
-
-    if (!updateNote) {
-        throw new AppError("Note not found", 404);
+    try {
+        return await patchNoteByNoteId(userId, noteId, noteData);
+    } catch (e) {
+        if (e instanceof Prisma.PrismaClientKnownRequestError) {
+            if (e.code === "P2025") {
+                throw new AppError("Note not found", 404);
+            }
+        }
+        throw e;
     }
-
-    return updateNote;
 }
