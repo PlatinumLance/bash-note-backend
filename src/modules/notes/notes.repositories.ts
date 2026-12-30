@@ -1,8 +1,8 @@
 import {prisma} from "../../database/prisma";
-import {NoteInput} from "./notes.types";
+import {CreateNoteInput, UpdateNoteInput} from "./notes.types";
 import {Prisma} from "../../../generated/prisma/client";
 
-export async function createNote(userId: string, note: NoteInput) {
+export async function createNote(userId: string, note: CreateNoteInput) {
     return prisma.note.create({
         data: {
             userId: userId,
@@ -14,11 +14,25 @@ export async function createNote(userId: string, note: NoteInput) {
     });
 }
 
-export async function getNoteByNoteId(userId: string, noteId: string) {
+export async function getUserNoteById(userId: string, noteId: string) {
     return prisma.note.findFirst({
         where: {
             userId: userId,
             noteId: noteId
+        }
+    });
+}
+
+export async function patchNoteByNoteId(userId: string, noteId: string, note: UpdateNoteInput) {
+    return prisma.note.update({
+        where: {
+            userId: userId,
+            noteId: noteId
+        },
+        data: {
+            title: note.title,
+            content: note.content,
+            richContent: note.richContent as Prisma.JsonArray
         }
     });
 }

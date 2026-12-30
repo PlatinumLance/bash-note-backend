@@ -1,4 +1,5 @@
-import {BaseNoteSchema} from "./notes.schemas";
+import {BaseNoteSchema, UpdateNoteInputSchema} from "./notes.schemas";
 import * as z from "zod";
 
-export type NoteInput = z.infer<typeof BaseNoteSchema>
+export type CreateNoteInput = z.infer<typeof BaseNoteSchema>;
+export type UpdateNoteInput = z.infer<typeof UpdateNoteInputSchema>;
