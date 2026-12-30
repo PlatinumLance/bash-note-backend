@@ -2,7 +2,8 @@ import type {Request, Response} from "express";
 import {
     createNote as createNoteService,
     getUserNoteById as getUserNoteByIdService,
-    updateNote as updateNoteService
+    updateNote as updateNoteService,
+    deleteUserNote as deleteUserNoteService
 } from "./notes.services";
 import {CreateNoteInput, UpdateNoteInput} from "./notes.types";
 
@@ -37,5 +38,16 @@ export async function updateNote(req: Request<{ noteId: string }>, res: Response
     return res.status(200).json({
         "message": "Note updated successfully",
         "data": updateNote
+    });
+}
+
+export async function deleteUserNote(req: Request<{ noteId: string }>, res: Response) {
+    const userId = req.session.user?.userId!;
+    const noteId = req.params.noteId;
+
+    const deleteNote = await deleteUserNoteService(userId, noteId);
+    return res.status(200).json({
+        "message": "Note deleted successfully",
+        "data": deleteNote
     });
 }

@@ -36,3 +36,12 @@ export async function patchNoteByNoteId(userId: string, noteId: string, note: Up
         }
     });
 }
+
+export async function deleteUserNote(userId: string, noteId: string) {
+    return prisma.note.delete({
+        where: {
+            userId: userId,
+            noteId: noteId
+        }
+    });
+}
