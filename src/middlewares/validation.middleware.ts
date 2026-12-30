@@ -1,7 +1,7 @@
-import { type ZodType } from "zod";
-import type { Request, Response, NextFunction } from "express";
-import { AppError } from "./error.middleware";
-import type { ErrorMessage } from "./error.middleware";
+import {type ZodType} from "zod";
+import type {Request, Response, NextFunction} from "express";
+import {AppError} from "./error.middleware";
+import type {ErrorMessage} from "./error.middleware";
 
 export function validateInputs(schema: ZodType) {
     return function (req: Request, res: Response, next: NextFunction) {
@@ -12,6 +12,8 @@ export function validateInputs(schema: ZodType) {
                 field: issue.path.join("."),
                 message: issue.message
             }));
+
+            console.log("Validation issue:", result.error);
 
             throw new AppError("Validation errors", 400, issues);
         }
