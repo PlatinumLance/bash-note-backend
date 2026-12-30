@@ -23,7 +23,7 @@ export async function createNote(userId: string, note: CreateNoteInput) {
     });
 }
 
-export async function patchNoteByNoteId(userId: string, noteId: string, note: UpdateNoteInput) {
+export async function updateUserNoteById(userId: string, noteId: string, note: UpdateNoteInput) {
     return prisma.note.update({
         where: {
             userId: userId,

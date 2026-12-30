@@ -1,7 +1,7 @@
 import {
     createNote as createNoteRepository,
     getUserNoteById as getUserNoteByIdRepository,
-    patchNoteByNoteId,
+    updateUserNoteById,
     deleteUserNote as deleteUserNoteService
 } from "./notes.repositories";
 import {CreateNoteInput, UpdateNoteInput} from "./notes.types";
@@ -30,7 +30,7 @@ export async function getUserNoteById(userId: string, noteId: string) {
 
 export async function updateNote(userId: string, noteId: string, noteData: UpdateNoteInput) {
     try {
-        return await patchNoteByNoteId(userId, noteId, noteData);
+        return await updateUserNoteById(userId, noteId, noteData);
     } catch (e) {
         if (e instanceof Prisma.PrismaClientKnownRequestError) {
             if (e.code === "P2025") {
