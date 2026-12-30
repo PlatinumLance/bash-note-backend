@@ -1,7 +1,8 @@
 import {
     createNote as createNoteRepository,
     getUserNoteById as getUserNoteByIdRepository,
-    patchNoteByNoteId
+    patchNoteByNoteId,
+    deleteUserNote as deleteUserNoteService
 } from "./notes.repositories";
 import {CreateNoteInput, UpdateNoteInput} from "./notes.types";
 import {AppError} from "../../middlewares/error.middleware";
@@ -30,6 +31,19 @@ export async function getUserNoteById(userId: string, noteId: string) {
 export async function updateNote(userId: string, noteId: string, noteData: UpdateNoteInput) {
     try {
         return await patchNoteByNoteId(userId, noteId, noteData);
+    } catch (e) {
+        if (e instanceof Prisma.PrismaClientKnownRequestError) {
+            if (e.code === "P2025") {
+                throw new AppError("Note not found", 404);
+            }
+        }
+        throw e;
+    }
+}
+
+export async function deleteUserNote(userId: string, noteId: string) {
+    try {
+        return await deleteUserNoteService(userId, noteId);
     } catch (e) {
         if (e instanceof Prisma.PrismaClientKnownRequestError) {
             if (e.code === "P2025") {
