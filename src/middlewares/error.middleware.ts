@@ -16,6 +16,8 @@ function handleErrors(err: Error, req: Request, res: Response, next: NextFunctio
         return next(err);
     }
 
+    console.error((err.stack));
+
     if (err instanceof AppError) {
         console.error((err.stack));
 
@@ -27,7 +29,6 @@ function handleErrors(err: Error, req: Request, res: Response, next: NextFunctio
         });
     }
 
-    console.error((err.stack));
     return res.status(500).json(
         {
             "success": false,

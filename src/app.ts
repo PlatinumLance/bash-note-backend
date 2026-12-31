@@ -25,6 +25,7 @@ app.use(session({
         tableName: "Session"
     }),
     resave: false,
+    rolling: true,
     cookie: {
         httpOnly: true,
         secure: process.env.NODE_ENV == "production",
